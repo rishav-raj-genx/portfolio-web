@@ -1,3 +1,6 @@
+"use client";
+
+import React from "react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { resumeData } from "@/data/resume";
@@ -21,8 +24,6 @@ export default function Home() {
     <div
       className="min-h-screen bg-gradient-to-br from-black via-navy to-zinc-900 text-white font-sans overflow-x-hidden"
     >
-      <Navbar />
-
       {/* Hero Section */}
       <section className="relative min-h-[80vh] flex items-center justify-center position-relative">
         <div
@@ -61,7 +62,7 @@ export default function Home() {
               >
                 <span className="text-3xl font-semibold text-cyan-500">{stat.value}</span>
                 <span className="text-zinc-400 text-sm uppercase tracking-wider">{stat.label}</span>
-                <stat icon className="w-8 h-8 text-zinc-600" />
+                {stat.icon && React.cloneElement(stat.icon, { className: "w-8 h-8 text-zinc-600" })}
               </motion.div>
             ))}
           </div>
@@ -69,7 +70,7 @@ export default function Home() {
           {/* CTA Buttons */}
           <div className="flex gap-4 justify-center">
             <motion.a
-              href resumeData.github
+              href={resumeData.github}
               className="bg-cyan-600 hover:bg-cyan-400 text-white font-medium px-8 py-3 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-500/20"
               animate={{ transition: { type: "spring", stiffness: 300, damping: 30 } }}
               target="_blank"
@@ -79,7 +80,7 @@ export default function Home() {
             </motion.a>
 
             <motion.a
-              href resumeData.linkedin
+              href={resumeData.linkedin}
               className="bg-white hover:bg-zinc-800 text-black font-medium px-8 py-3 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-white/20"
               animate={{ transition: { type: "spring", stiffness: 300, damping: 30 } }}
               target="_blank"
@@ -514,41 +515,41 @@ export default function Home() {
           </div>
         </div>
       </footer>
-    </div>
 
-    {/* Custom Animations */}
-    <style>{`
-      @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(30px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      @keyframes scale-in {
-        from { opacity: 0; transform: scale(0.95); }
-        to { opacity: 1; transform: scale(1); }
-      }
-      @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-20px); }
-      }
-      @keyframes bounce {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-20px); }
-      }
-      @keyframes pulse-slow {
-        0%, 100% { opacity: 0.5; transform: scale(1); }
-        50% { opacity: 0.8; transform: scale(1.1); }
-      }
-      .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
-      .animate-fadeIn { animation: fadeIn 0.6s ease-out forwards; }
-      .animate-scale-in { animation: scale-in 0.5s ease-out forwards; }
-      .animate-float { animation: float 3s ease-in-out infinite; }
-      .animate-bounce { animation: bounce 2s ease-in-out infinite; }
-      .animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
-      .slow { animation-duration: 3s; }
-    `}</style>
+      {/* Custom Animations */}
+      <style>{`
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes scale-in {
+          from { opacity: 0; transform: scale(0.95); }
+          to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-20px); }
+        }
+        @keyframes bounce {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-20px); }
+        }
+        @keyframes pulse-slow {
+          0%, 100% { opacity: 0.5; transform: scale(1); }
+          50% { opacity: 0.8; transform: scale(1.1); }
+        }
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-fadeIn { animation: fadeIn 0.6s ease-out forwards; }
+        .animate-scale-in { animation: scale-in 0.5s ease-out forwards; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-bounce { animation: bounce 2s ease-in-out infinite; }
+        .animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+        .slow { animation-duration: 3s; }
+      `}</style>
+    </div>
   );
 }
