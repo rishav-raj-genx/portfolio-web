@@ -95,7 +95,7 @@ export default function Home() {
             className="mt-16 pt-8 border-t border-zinc-800/30 animate-bounce"
             animate={{
               y: [0, -20, 0],
-              transition: { duration: 2, repeat: Infinity, ease: "sin.inOut" },
+              transition: { duration: 2, repeat: Infinity, ease: "easeInOut" },
             }}
           >
             <svg
@@ -493,7 +493,7 @@ export default function Home() {
       <footer className="py-16 bg-zinc-900 text-zinc-500 text-center border-t border-zinc-800/20">
         <div className="max-w-7xl mx-auto px-6">
           <p className="text-zinc-400 text-sm">
-            Built with ❤️ by {resumeData.name} • {new Date().getFullYear()}
+            Built with ❤️ by {resumeData.name} • 2026
           </p>
           <div className="mt-4 gap-4">
             <a
